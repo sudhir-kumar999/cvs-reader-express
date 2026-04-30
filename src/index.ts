@@ -12,6 +12,11 @@ app.get("/",(req:Request,res:Response)=>{
 
 app.use("/csv",router)
 
+app.use((req,res,next)=>{
+    // res.status(404).send("wrong path please enter the right url")
+
+    res.status(404).sendFile("/Users/sudhirkumar/Roadmap-celestial/week 2 Day 2 Express js/src/index.html")
+})
 app.use(errorMiddleware)
 app.listen(5000,()=>{
     console.log("server is running")
